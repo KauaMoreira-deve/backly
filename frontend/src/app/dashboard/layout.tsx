@@ -1,5 +1,4 @@
 import { AppSidebar } from "@/components/ui/app-sidebar";
-import { SiteHeader } from "@/components/layout/site-header";
 import { Toaster } from "@/components/ui/sonner";
 
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
@@ -23,9 +22,7 @@ export default function DashboardLayout({
       {/* SidebarInset já é o <main>; os blocos internos usam <div>. */}
       <SidebarInset className="bg-transparent px-3 pb-3 md:pl-0">
         {/* Faixa do canvas atrás do header fixo mantém a brecha visível ao rolar. */}
-        <div className="sticky top-0 z-20 bg-background py-3">
-          <SiteHeader />
-        </div>
+
 
         <div className="flex-1 rounded-2xl bg-panel p-4 sm:p-6">{children}</div>
       </SidebarInset>
