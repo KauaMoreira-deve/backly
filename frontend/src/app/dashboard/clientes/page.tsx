@@ -27,11 +27,7 @@ export default function ClientesPage() {
           <p className="text-lg text-gray-600">Gerencie os clientes do seu estabelecimento.</p>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg">+
-            Novo cliente
-          </button>
-        </div>
+        
 
       </div>
 
