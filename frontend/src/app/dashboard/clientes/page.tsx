@@ -27,7 +27,7 @@ export default function ClientesPage() {
           <p className="text-lg text-gray-600">Gerencie os clientes do seu estabelecimento.</p>
         </div>
 
-        
+
 
       </div>
 
@@ -35,14 +35,14 @@ export default function ClientesPage() {
 
         <PesquisaCliente clientes={clientes} />
       </div>
-          
+
     </div>
 
-    
+
   );
 };
 
 
 
 
-  
+
