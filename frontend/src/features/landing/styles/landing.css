@@ -1,0 +1,22 @@
+/*
+ * CSS DA LANDING PAGE
+ * ---------------------------------------------------------------------------
+ * Este arquivo é importado pelo src/app/globals.css e junta:
+ *   tema.css       → cores, fontes, tamanhos de texto (tokens do Figma)
+ *   hero.css       → hero que fica presa na rolagem
+ *   segmentos.css  → faixa de segmentos andando
+ *   simulador.css  → controle deslizante do simulador
+ *   recursos.css   → celular que desce com os cards
+ *
+ * A maior parte do visual está nas classes do Tailwind, dentro dos componentes.
+ * Aqui fica só o que o Tailwind não resolve bem: animações e estados de rolagem.
+ *
+ * Obs.: neste projeto, o next.config.ts manda todo arquivo .css pelo Tailwind,
+ * por isso usamos CSS normal com prefixo "bk-" em vez de CSS Modules.
+ */
+
+@import "./tema.css";
+@import "./hero.css";
+@import "./segmentos.css";
+@import "./simulador.css";
+@import "./recursos.css";

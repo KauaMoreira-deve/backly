@@ -1,0 +1,141 @@
+/*
+ * TEMA DA LANDING PAGE
+ * ---------------------------------------------------------------------------
+ * Cores, sombras e tamanhos de texto copiados das variáveis do Figma
+ * "Backly — Landing v2". Tudo com o prefixo `bk-` para não misturar com o tema
+ * do dashboard (shadcn), que fica no globals.css.
+ *
+ * Como usar no JSX (Tailwind):
+ *   bg-bk-canvas        → fundo creme da página
+ *   text-bk-ink-3       → texto cinza claro
+ *   bk-h2               → título de seção (tamanho + altura da linha + espaçamento)
+ *   shadow-bk-float     → sombra dos cards
+ *   bk-label            → rótulo em fonte mono, maiúsculo (ex.: "09:00 · O PROBLEMA")
+ */
+
+@theme {
+  /* Cores · fundos */
+  --color-bk-canvas: #f7f5f0;       /* fundo da página */
+  --color-bk-surface: #ffffff;      /* cards */
+  --color-bk-sunken: #efece5;       /* áreas rebaixadas, chips desativados */
+  --color-bk-muted: #d9d4c9;        /* trilhos e barras vazias */
+  --color-bk-chat: #e7f6ec;         /* balão do WhatsApp */
+
+  /* Cores · texto e tinta */
+  --color-bk-ink: #121417;          /* texto principal e fundo escuro */
+  --color-bk-ink-2: #4a4f57;        /* texto secundário */
+  --color-bk-ink-3: #8a8f98;        /* texto terciário */
+  --color-bk-line: #e4e0d7;         /* bordas */
+
+  /* Cores · marca */
+  --color-bk-accent: #0066ff;       /* azul Backly */
+  --color-bk-accent-soft: #e6efff;
+  --color-bk-success: #1f9d6b;
+  --color-bk-success-soft: #dff3e8;
+
+  /* Cores · seção escura ("Como funciona" e plano Pro) */
+  --color-bk-night-raised: #1c1f24;
+  --color-bk-night-line: #2a2e35;
+  --color-bk-night-text: #a9aeb6;
+
+  /* Sombras */
+  --shadow-bk-float: 0 2px 4px #1214170a, 0 24px 48px -12px #1214171a;
+  --shadow-bk-lift: 0 1px 2px #12141714, 0 6px 14px -4px #1214171f;
+  --shadow-bk-strong: 0 2px 4px #1214170d, 0 30px 60px -14px #12141738;
+}
+
+/* As fontes vêm do next/font (veja features/landing/fontes.ts). */
+@theme inline {
+  --font-display: var(--font-cal-sans), var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/*
+ * Tamanhos de texto (no celular eles diminuem com clamp).
+ * São utilitários próprios, e não `text-*`, para o `cn()` não confundir
+ * tamanho de texto com cor de texto na hora de juntar as classes.
+ */
+@utility bk-titulo-hero {
+  font-size: clamp(44px, 6vw, 73px);
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+@utility bk-titulo-chamada {
+  font-size: clamp(40px, 5.6vw, 80px);
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+@utility bk-titulo-gigante {
+  font-size: clamp(56px, 10vw, 144px);
+  line-height: 0.88;
+}
+
+@utility bk-h2 {
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+}
+
+@utility bk-h3 {
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+}
+
+@utility bk-h4 {
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+}
+
+@utility bk-numero {
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+@utility bk-texto-faixa {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+@utility bk-texto-l {
+  font-size: clamp(18px, 1.6vw, 20px);
+  line-height: 1.55;
+}
+
+@utility bk-texto {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@utility bk-texto-s {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Rótulo em fonte mono, maiúsculo: "09:00", "DIA 48 · 09:00", "INCLUI"... */
+@utility bk-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Dado em fonte mono: horários, valores, "backly.app/studiobella"... */
+@utility bk-data {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Largura padrão do conteúdo: 1200px no desktop, 16px de margem no celular. */
+@utility bk-container {
+  width: min(1200px, 100% - 32px);
+  margin-inline: auto;
+}

@@ -1,0 +1,87 @@
+/*
+ * Estilos de Recursos que dependem da rolagem.
+ * O hook useCelularSegueCards escreve:
+ *   data-movimento="true" na <section> quando a animação está ligada (desktop)
+ *   data-seguindo="true"  quando o celular já desceu para os cards
+ *   --c1, --c2, --c3      deslocamento (parallax) dos 3 selos
+ *   data-ativo="true"     no card que o celular está acompanhando
+ *   data-ativa="true"     na tela do celular que deve aparecer
+ */
+
+/* ---- Celular ---- */
+
+/* Inclinação de 6° do Figma. Com a animação ligada, o hook controla o transform. */
+.bk-celular {
+  transform: rotate(6deg);
+  transform-origin: 50% 50%;
+}
+
+.bk-recursos[data-movimento="true"] .bk-celular {
+  will-change: transform;
+}
+
+/* Telas do app: só a ativa aparece */
+.bk-tela {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+.bk-tela[data-ativa="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Selos em volta do celular ---- */
+
+.bk-selo-avaliacoes {
+  transform: translateY(var(--c1, 0px)) rotate(3deg);
+}
+
+.bk-selo-voltou {
+  transform: translateY(var(--c2, 0px)) rotate(-3deg);
+}
+
+.bk-selo-equipe {
+  transform: translateY(var(--c3, 0px));
+}
+
+.bk-selos {
+  transition: opacity 0.3s ease;
+}
+
+.bk-recursos[data-seguindo="true"] .bk-selos {
+  opacity: 0;
+}
+
+/* ---- Cards em zigue-zague ---- */
+
+.bk-recurso-cartao {
+  transition: opacity 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+}
+
+/* Com a animação ligada, os cards que não estão ativos ficam apagados */
+.bk-recursos[data-movimento="true"] .bk-recurso-cartao {
+  opacity: 0.42;
+}
+
+.bk-recursos[data-movimento="true"] .bk-recurso-cartao[data-ativo="true"] {
+  opacity: 1;
+  border-color: rgb(0 102 255 / 35%);
+  box-shadow: var(--shadow-bk-strong);
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-tela,
+  .bk-recurso-cartao,
+  .bk-selos {
+    transition: none;
+  }
+}

@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* Landing page (tema do Figma com prefixo bk- + animações) */
+@import "../features/landing/styles/landing.css";
 
 @custom-variant dark (&:is(.dark *));
 

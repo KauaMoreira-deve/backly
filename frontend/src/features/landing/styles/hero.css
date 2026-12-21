@@ -1,0 +1,94 @@
+/*
+ * Estilos da hero que dependem da rolagem.
+ * O hook useHeroFixa escreve:
+ *   data-fixa="true"   na <section> quando a hero pode ficar presa
+ *   --p                progresso da rolagem (0 a 1) na <section>
+ *   --pi e data-ligado em cada momento da história
+ */
+
+.bk-hero {
+  /* Quanto a faixa da história sobe: ~21% da altura da tela */
+  --sobe: clamp(120px, 21vh, 200px);
+}
+
+.bk-hero[data-fixa="true"] {
+  height: calc(100vh + 110vh);
+}
+
+.bk-hero[data-fixa="true"] .bk-hero-pino {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.bk-hero[data-fixa="true"] .bk-hero-interno {
+  padding-bottom: 0;
+}
+
+/* 2. O texto sobe 170px e some */
+.bk-hero[data-fixa="true"] .bk-hero-texto {
+  transform: translateY(calc(var(--p, 0) * -170px)) scale(calc(1 - var(--p, 0) * 0.05));
+  transform-origin: 50% 0;
+  opacity: calc(1 - var(--p, 0) * 1.1);
+  will-change: transform, opacity;
+}
+
+/* 2. A faixa da história sobe */
+.bk-hero[data-fixa="true"] .bk-hero-historia {
+  transform: translateY(calc(var(--p, 0) * -1 * var(--sobe)));
+  will-change: transform;
+}
+
+/* 3. Cada card perde o desnível (--escada) quando a linha chega no marco dele */
+.bk-hero[data-fixa="true"] .bk-hero-corpo {
+  transform: translateY(calc(var(--pi, 0) * -1 * var(--escada, 0px)));
+  will-change: transform;
+}
+
+/* Linha azul que vai enchendo conforme a rolagem */
+.bk-hero-preenchido {
+  display: none;
+}
+
+.bk-hero[data-fixa="true"] .bk-hero-preenchido {
+  display: block;
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+
+/* Marcos: vazados até a linha chegar neles. Sem animação, o último já vem azul (como no Figma). */
+.bk-hero-momento[data-ligado="true"] .bk-hero-marco,
+.bk-hero:not([data-fixa="true"]) .bk-hero-momento:last-child .bk-hero-marco {
+  background-color: var(--color-bk-accent);
+}
+
+/* ---- Bumerangue ---- */
+
+/* --z é a altura do espaço entre o título e o botão. A imagem acompanha esse tamanho. */
+.bk-bumerangue {
+  --z: clamp(150px, 27vh, 256px);
+  height: var(--z);
+}
+
+/* No Figma a imagem tem 501×351, está girada -14,3° e um pouco à direita do centro. */
+.bk-bumerangue-imagem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--z) * 1.957);
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%) translate(calc(var(--z) * 0.4246), calc(var(--z) * 0.047)) rotate(-14.3deg);
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .bk-bumerangue {
+    --z: min(48vw, 200px);
+  }
+
+  .bk-bumerangue-imagem {
+    transform: translate(-50%, -50%) rotate(-14.3deg);
+  }
+}

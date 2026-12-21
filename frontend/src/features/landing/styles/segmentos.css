@@ -1,0 +1,17 @@
+/* Faixa que anda sozinha para a esquerda. A lista vem duplicada no JSX,
+   então andar 50% emenda o fim com o começo sem pulo. */
+.bk-faixa {
+  animation: andar 48s linear infinite;
+}
+
+@keyframes andar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-faixa {
+    animation: none;
+  }
+}
