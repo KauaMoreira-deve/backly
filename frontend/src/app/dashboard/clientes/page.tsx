@@ -5,44 +5,22 @@ export const metadata: Metadata = {
   title: "Clientes",
 };
 
-const clientes =
-  [
-    { id: 1, nome: "João Silva", email: "joao.silva@example.com", telefone: "(11) 98765-4321", ativo: true },
-    { id: 2, nome: "Maria Santos", email: "maria.santos@example.com", telefone: "(11) 98765-4321", ativo: true },
-    { id: 3, nome: "Carlos Oliveira", email: "carlos.oliveira@example.com", telefone: "(11) 98765-4321", ativo: false },
-  ];
-
 /**
- * Server Component: hoje entrega os dados fictícios; futuramente buscará
- * os clientes na API NestJS e repassará o resultado como `initialClientes`.
+ * Página de clientes. Os dados vêm da API dentro do PesquisaCliente.
  */
 export default function ClientesPage() {
   return (
     <div>
       <div className="flex justify-between gap-4">
-
         <div>
-          <h1 className="text-2xl font-bold">Clientes</h1>
-
-          <p className="text-lg text-gray-600">Gerencie os clientes do seu estabelecimento.</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Clientes</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Gerencie os clientes do seu estabelecimento.</p>
         </div>
-
-
-
       </div>
 
       <div className="mt-6">
-
-        <PesquisaCliente clientes={clientes} />
+        <PesquisaCliente />
       </div>
-
     </div>
-
-
   );
-};
-
-
-
-
-
+}

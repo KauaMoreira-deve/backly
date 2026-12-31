@@ -44,7 +44,7 @@ export function AppSidebar() {
               className="gap-3 hover:bg-transparent active:bg-transparent"
             >
               <BrandMark />
-              <span className="text-xl font-semibold tracking-tight text-foreground">
+              <span className="text-lg font-semibold tracking-tight text-foreground">
                 Backly
               </span>
             </SidebarMenuButton>
@@ -54,36 +54,29 @@ export function AppSidebar() {
 
       <SidebarContent>
         <SidebarGroup className="px-3 group-data-[collapsible=icon]:px-2">
-          <SidebarGroupLabel className="text-[11px] tracking-[0.12em] text-muted-foreground/80 uppercase">
+          <SidebarGroupLabel className="px-3 text-xs text-muted-foreground">
             Menu
           </SidebarGroupLabel>
 
           <SidebarGroupContent>
-            <SidebarMenu className="gap-1.5">
+            <SidebarMenu className="gap-1">
               {navItems.map((item) => {
                 const active = isNavItemActive(pathname, item.url)
 
                 return (
                   <SidebarMenuItem key={item.url}>
-                    {/* Indicador do item ativo encostado na borda do painel. */}
-                    {active && (
-                      <span
-                        aria-hidden
-                        className="absolute top-1/2 -left-3 h-7 w-1 -translate-y-1/2 rounded-r-full bg-primary group-data-[collapsible=icon]:-left-2"
-                      />
-                    )}
                     <SidebarMenuButton
                       render={<Link href={item.url} />}
                       isActive={active}
                       tooltip={item.titulo}
-                      className="h-10 gap-3 rounded-xl px-3 text-[15px] data-active:bg-transparent data-active:font-semibold data-active:text-foreground data-active:[&>svg]:text-primary data-active:hover:bg-sidebar-accent [&>svg]:size-[18px]!"
+                      className="h-10 gap-3 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-foreground/5 data-active:bg-card data-active:font-medium data-active:text-foreground data-active:shadow-xs data-active:hover:bg-card data-active:[&>svg]:text-primary [&>svg]:size-[18px]!"
                     >
                       <item.icon />
                       <span>{item.titulo}</span>
                     </SidebarMenuButton>
 
                     {item.badge !== undefined && (
-                      <SidebarMenuBadge className="top-2.5! right-2 h-5 rounded-full bg-ink px-2 text-[11px] text-white">
+                      <SidebarMenuBadge className="top-2.5! right-2 h-5 rounded-full bg-primary/10 px-2 text-[11px] text-primary peer-hover/menu-button:text-primary peer-data-active/menu-button:text-primary">
                         {item.badge}
                       </SidebarMenuBadge>
                     )}
@@ -106,7 +99,7 @@ export function AppSidebar() {
 
 function BrandMark() {
   return (
-    <span className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-[0_6px_16px_-6px] shadow-primary">
+    <span className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
       <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
         <rect x="5" y="3" width="3.2" height="18" rx="1.6" />
         <path
@@ -127,13 +120,13 @@ function TrialCard() {
     <div className="relative isolate overflow-hidden rounded-xl bg-ink p-4 text-white">
       <div
         aria-hidden
-        className="pattern-rings absolute inset-0 -z-10 text-primary [mask-image:linear-gradient(to_bottom_left,black,transparent_75%)]"
+        className="pattern-rings absolute inset-0 -z-10 text-primary opacity-50 [mask-image:linear-gradient(to_bottom_left,black,transparent_75%)]"
       />
       <span className="flex size-8 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15">
         <SparklesIcon className="size-4" aria-hidden />
       </span>
-      <p className="mt-3 text-[15px] leading-tight font-semibold">Teste grátis</p>
-      <p className="mt-1 text-xs text-white/60">
+      <p className="mt-3 text-sm leading-tight font-semibold">Teste grátis</p>
+      <p className="mt-1 text-xs leading-relaxed text-pretty text-white/70">
         Restam {restantes} dias para explorar tudo.
       </p>
       <div
@@ -154,7 +147,7 @@ function TrialCard() {
             description: "A assinatura será liberada junto com o back-end.",
           })
         }
-        className="mt-4 h-9 w-full rounded-full bg-primary text-sm font-medium text-white transition-colors outline-none hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-white/40"
+        className="mt-4 h-9 w-full rounded-lg bg-white text-sm font-medium text-ink transition-colors outline-none hover:bg-white/90 focus-visible:ring-3 focus-visible:ring-white/40"
       >
         Ver planos
       </button>
